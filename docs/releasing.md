@@ -5,7 +5,7 @@ The Git repository contains the extension in `app/`. The Marketplace reads [app/
 ## Before the first release
 
 1. Sign in to [Visual Studio Marketplace publisher management](https://marketplace.visualstudio.com/manage) with a Microsoft account, then select or create a publisher. Confirm its **ID** matches `publisher` in [app/package.json](../app/package.json). The publisher and package name identify the extension. Check both before publishing.
-2. Decide which repository links to share. For a private repository, unauthenticated readers cannot follow the GitHub source, homepage or issue links. If keeping the source private, provide an accessible support page or remove inaccessible links before releasing.
+2. Check that the GitHub source, screenshot, template download and issue links in the listing are publicly accessible.
 3. For GitHub Actions, open the publisher's **Trusted Publishing** tab and create a policy using the values below. Leave the environment blank. A private repository's first successful token exchange must occur within 48 hours of policy creation per [Microsoft's publishing guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#_publish-with-github-actions-and-trusted-publishing).
 
 | Field | Value |

@@ -34,7 +34,7 @@ All figures in the sample study are illustrative.
 
 ## Remove the cover artwork
 
-Append this to your talk's `custom.css` and render again. The cover keeps its background color and the title uses the available width.
+Each stylesheet has optional rules at the end. Uncomment the first two blocks for a plain cover, or append the equivalent rules below and render again. The cover keeps its background color and the title uses the available width.
 
 ```css
 .reveal #title-slide::before,

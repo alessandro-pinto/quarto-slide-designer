@@ -2,6 +2,8 @@
 
 Write a presentation in Quarto Markdown and arrange it visually in VS Code. The three editors share one `.qmd` file, so you can review changes in Git and render your deck with Quarto.
 
+![Designer showing the Canopy sample deck and the properties of a selected metric card](https://raw.githubusercontent.com/alessandro-pinto/quarto-slide-designer/main/docs/designer.png)
+
 | Editor | Use it to |
 | --- | --- |
 | Markdown | Write slide text, edit YAML and work with advanced Quarto syntax |
@@ -44,7 +46,7 @@ The canal path takes two extra minutes.
 
 - Use `#` for a section and `##` for each slide. Open **Slide Overview** with **Ctrl+Alt+O** or **Cmd+Option+O** to reorder slides, duplicate them or import from another talk.
 - Type `/` in a Markdown slide or an empty cell to see insertion options. Add charts from CSV files, equations, images, speaker notes and editable tables.
-- Use **Add Template Folder** for your own template folder or a directory containing several templates. Each template has a `template.json`, Quarto source and configuration. **Create Quarto Talk** copies a selected template into a fresh folder.
+- To try [Folio, Signal, Orbit or Canopy](https://github.com/alessandro-pinto/quarto-slide-designer/tree/main/templates), [download the repository ZIP](https://github.com/alessandro-pinto/quarto-slide-designer/archive/refs/heads/main.zip) and extract it. Run **Add Template Folder**, select the extracted `templates` folder, then run **Create Quarto Talk**. Each design uses a single `custom.css` and the same editable example deck.
 - Keep the `.qsd/` support files and linked figures, data and chart specifications with your talk. The visual canvas approximates the final output. Check the rendered HTML for line breaks, custom CSS and complex Markdown.
 
 ## Settings and optional tools
@@ -68,4 +70,4 @@ Draw.io editing uses the optional [Draw.io Integration](https://marketplace.visu
 - **Alessandro Pinto** — Chief Architect
 - **GPT** — Software Engineer (AI assistant)
 
-Released under the MIT license. The package includes third-party notices for MathJax and the IEEE citation style.
+[User guide](https://github.com/alessandro-pinto/quarto-slide-designer/blob/main/docs/guide.md) · [Report an issue](https://github.com/alessandro-pinto/quarto-slide-designer/issues) · [MIT license](https://github.com/alessandro-pinto/quarto-slide-designer/blob/main/LICENSE) · [Third-party notices](https://github.com/alessandro-pinto/quarto-slide-designer/blob/main/app/THIRD_PARTY_NOTICES.md)
