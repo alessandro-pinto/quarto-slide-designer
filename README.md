@@ -4,15 +4,25 @@ Build a Reveal.js presentation in VS Code. Draft the story in Markdown, edit the
 
 ![Quarto Slide Designer with an editable metric card selected in the Canopy template](docs/designer.png)
 
+## Install
+
+Install [Quarto Slide Designer from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=alessandro-pinto.quarto-slide-designer) in VS Code 1.95 or newer. You can also install from a terminal.
+
+```sh
+code --install-extension alessandro-pinto.quarto-slide-designer
+```
+
+If you used an earlier local build, disable or uninstall `local.quarto-slide-designer-v3` and reload VS Code. Both extensions register the same editors. Open your existing talk and run **Setup / Update Talk** to refresh its support files.
+
 ## Try a presentation
 
-1. Install [Quarto](https://quarto.org/docs/get-started/) and VS Code 1.95 or newer. In VS Code, choose **Extensions → … → Install from VSIX…** and select the built package. [Build it locally](#build-and-test) or get the **quarto-slide-designer** artifact from a successful [build](https://github.com/alessandro-pinto/quarto-slide-designer/actions/workflows/build.yml) and unzip it.
-2. Download this repository using **Code → Download ZIP** and extract it, or use a local clone.
+1. Install [Quarto](https://quarto.org/docs/get-started/) for HTML rendering and live preview.
+2. [Download the repository ZIP](https://github.com/alessandro-pinto/quarto-slide-designer/archive/refs/heads/main.zip) and extract it, or use a local clone.
 3. Run **Quarto Slide Designer → Add Template Folder** from the Command Palette. Select the extracted [templates](templates/) directory.
 4. Run **Create Quarto Talk**. Choose a style, a parent folder and a new folder name. VS Code opens the new talk in its own window.
 5. Open `index.qmd`, choose **Reopen Editor With… → Quarto Slide Designer**, and select a card. Change its content, select **Save Now**, then **Render Once**.
 
-For an existing deck, follow [the setup and editing guide](docs/guide.md). If you installed an earlier local VSIX, disable or uninstall `local.quarto-slide-designer-v3` and reload VS Code before using the new extension. Both register the same editors.
+For an existing deck, follow [the setup and editing guide](docs/guide.md).
 
 ## Templates
 
@@ -32,6 +42,8 @@ npm run package
 ```
 
 The package appears in `app/` as `quarto-slide-designer-<version>.vsix`. Packaging also runs the tests. Open the repository in VS Code and press **F5** to launch an Extension Development Host with the example deck.
+
+To test a local package or an unzipped [GitHub build artifact](https://github.com/alessandro-pinto/quarto-slide-designer/actions/workflows/build.yml), choose **Extensions → … → Install from VSIX…** in VS Code.
 
 | Directory | Contents |
 | --- | --- |
