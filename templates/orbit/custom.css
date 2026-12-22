@@ -1,0 +1,245 @@
+/* Orbit · 1280 × 720 · Change this file to restyle the whole talk. */
+.reveal {
+  --paper: #0a1827;
+  --ink: #eef6ff;
+  --accent: #73e3d7;
+  --tint: #122b3e;
+  --rule: #30495c;
+  --title-size: 100px;
+  --heading: Arial, "Liberation Sans", sans-serif;
+  --body: Arial, "Liberation Sans", sans-serif;
+  --r-link-color: var(--accent);
+  --r-heading-color: var(--ink);
+  --r-main-color: var(--ink);
+  --r-background-color: var(--paper);
+  color: var(--ink);
+  background-color: var(--paper);
+  font: 30px/1.35 var(--body);
+}
+.reveal.thumb-slide-surface { background-color: var(--paper) !important; }
+.reveal .slides section.slide { color: var(--ink); line-height: 1.35; }
+.reveal .slides section.level2 { box-sizing: border-box; padding: 0 64px; }
+.reveal .flow-layer { padding: 0 64px; }
+.reveal .flow-layer > h3:first-child { margin-top: 0; }
+.reveal .flow-layer > p:has(+ .qsd-table-wrap) { margin-bottom: 0; }
+.reveal .slides section > h2, .reveal .slide-title > h2 {
+  position: relative;
+  box-sizing: border-box;
+  font: 700 50px/1.12 var(--heading);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -.038em;
+  margin: 0 0 32px;
+  padding: 42px 54px 18px 0;
+}
+.reveal .slide-title > h2 { margin: 0 64px 24px; }
+.reveal :is(section.level2, .flow-layer) > h3 {
+  font: 700 1.21em/1.2 var(--heading);
+  letter-spacing: -.022em;
+  color: var(--accent);
+  margin: .75em 0 .28em;
+}
+.reveal :is(section.level2, .flow-layer) > p { margin: 0 0 .7em; line-height: 1.35; }
+.reveal :is(section.level2, .flow-layer) > :is(ul, ol) { margin: 0 0 .7em 1.1em; padding: 0; }
+.reveal :is(section.level2, .flow-layer) > :is(ul, ol) > li { margin: .3em 0; line-height: 1.35; }
+.reveal li::marker, .reveal a { color: var(--accent); }
+.reveal :is(.qsd-object.textbox, .qsd-textbox) { box-sizing: border-box; padding: 4px; color: var(--ink); line-height: 1.25; }
+.reveal :is(.qsd-object.textbox, .qsd-textbox) p { margin: 0 0 .55em; line-height: inherit; }
+.reveal :is(.qsd-object.textbox, .qsd-textbox) p:last-child { margin-bottom: 0; }
+.reveal :is(.qsd-object.textbox, .qsd-textbox, .flow-layer, section.level2) > p > strong,
+.reveal .textbox .qsd-content > p > strong { color: var(--accent); }
+
+/* Use the same style for the two representations of native QSD cards. */
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-id], [data-card-template], [data-qsd-card-template]) {
+  box-sizing: border-box;
+  padding: 22px 25px;
+  background: var(--tint);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--ink);
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-id], [data-card-template], [data-qsd-card-template]) .card-heading {
+  display: block;
+  font: 700 1.24em/1.16 var(--heading);
+  letter-spacing: -.025em;
+  color: var(--qsd-card-heading-color, var(--accent));
+  margin: 0 0 .48em;
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-id], [data-card-template], [data-qsd-card-template]) p {
+  margin: 0;
+  line-height: 1.3;
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-card-template="metric"], [data-card-template="metric"]),
+.reveal :is(.objects-layer, .slide) .card[data-card-template="metric"] > .qsd-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-card-template="metric"], [data-card-template="metric"]) .card-heading {
+  font-size: 2.48em;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  margin: 0 0 .24em;
+}
+
+/* Markdown tables. Keep comparison cards and embedded diagrams independent. */
+.reveal section.slide > table, .reveal .flow-layer .qsd-markdown-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font: 26px/1.25 var(--body);
+  font-variant-numeric: tabular-nums;
+  margin: 1.15em 0;
+}
+.reveal :is(section.slide > table, .flow-layer .qsd-markdown-table) :is(td, th) {
+  padding: .58em .75em;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+.reveal :is(section.slide > table, .flow-layer .qsd-markdown-table) th {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 700;
+}
+.reveal .flow-layer .qsd-markdown-table tr:nth-child(even) { background: transparent; }
+
+/* Quarto's title page uses the standard title, subtitle and author fields. */
+.reveal #title-slide, .reveal .slides section.level1 {
+  top: 0 !important;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: left;
+}
+.reveal #title-slide { padding: 0 39% 0 6%; align-content: center; }
+.reveal #title-slide > h1, .reveal .slides .level1 > h1, .reveal .slide-title > h1 {
+  font: 700 var(--title-size)/1.03 var(--heading);
+  color: inherit;
+  letter-spacing: -.052em;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.reveal #title-slide > .subtitle {
+  font: 34px/1.3 var(--body);
+  margin: 26px 0 0;
+  text-wrap: balance;
+}
+.reveal #title-slide .quarto-title-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 24px;
+  margin: 78px 0 0;
+}
+.reveal #title-slide .quarto-title-author {
+  font: 700 19px/1.28 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+.reveal #title-slide .quarto-title-author-name { margin: 0; }
+.reveal #title-slide p.date { margin: 12px 0 0; font-size: 20px; }
+.reveal .slides section.level1, .reveal.section-slide .slide-title {
+  box-sizing: border-box;
+  height: 100%;
+  align-content: center;
+  padding: 0 40% 0 6%;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.reveal .slides section.level1 > h1, .reveal.section-slide .slide-title > h1 { font-size: 84px; }
+
+/* Orbit · star chart and orbital tracks, drawn entirely by the browser. */
+.reveal #title-slide, .reveal .slides section.level1, .reveal.section-slide .slide-title {
+  background:
+    radial-gradient(circle at 81% 50%, #15404d, transparent 40%),
+    radial-gradient(circle at center, #294153 1px, transparent 1.3px) 0 0 / 36px 36px,
+    var(--paper);
+}
+.reveal #title-slide::before, .reveal .slides section.level1::before, .reveal.section-slide .slide-title::before {
+  content: "";
+  position: absolute;
+  right: -14%; top: 11%;
+  width: 65%; height: 78%;
+  transform: rotate(-43deg);
+  background:
+    radial-gradient(circle at 24% 62%, #ffad60 0 10px, transparent 11px),
+    radial-gradient(circle at 70% 72%, #fff 0 5px, transparent 6px),
+    radial-gradient(circle at 53% 22%, #85efe1 0 7px, transparent 8px),
+    repeating-radial-gradient(ellipse 380px 186px at center, transparent 0 27px, #7cd6ce 28px 29px, transparent 29px 44px);
+  mask-image: radial-gradient(ellipse closest-side, black 74%, transparent 98%);
+}
+.reveal #title-slide::after, .reveal .slides section.level1::after, .reveal.section-slide .slide-title::after {
+  content: "";
+  position: absolute;
+  right: 10%; top: 32%;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 79% 80%, #0a1827 29%, #10465a 56%, #2aaea8 72%, #a2fff0 86%);
+  box-shadow: -6px -3px 28px #49f6cf39;
+}
+.reveal #title-slide .quarto-title-author {
+  color: var(--accent);
+  font: 19px/1.3 "Courier New", monospace;
+  letter-spacing: .11em;
+}
+.reveal #title-slide > .subtitle { color: #b9d0df; }
+.reveal .slides section > h2, .reveal .slide-title > h2 {
+  border-bottom: 1px solid var(--rule);
+}
+.reveal .slides section > h2::after, .reveal .slide-title > h2::after {
+  content: "";
+  position: absolute;
+  right: 3px; bottom: -5px;
+  border-radius: 50%; width: 9px; height: 9px;
+  background-color: #ffad60;
+  box-shadow: -26px 0 var(--accent), -52px 0 #397886;
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-id], [data-card-template], [data-qsd-card-template]) {
+  border: 1px solid #2a5367;
+  background: #10273a;
+}
+.reveal :is(.objects-layer, .slide) .card:is([data-qsd-card-template="metric"], [data-card-template="metric"]) .card-heading {
+  font-family: "Courier New", monospace;
+  font-weight: 500; letter-spacing: -.06em;
+}
+.reveal :is(.qsd-object.code, .qsd-code, .qsd-object.table, .qsd-table, .flow-code) { color: #142637; background: #edf5fa; }
+.reveal :is(.callout, .qsd-mathblock) { color: #13283a; }
+
+
+/* Remove title page artwork
+.reveal #title-slide::before,
+.reveal #title-slide::after {
+  display: none;
+}
+*/
+
+/* Use the full width for the title
+.reveal #title-slide {
+  background-image: none;
+  padding: 0 6%;
+}
+*/
+
+/* Remove section divider artwork
+.reveal .slides section.level1::before,
+.reveal .slides section.level1::after,
+.reveal.section-slide .slide-title::before,
+.reveal.section-slide .slide-title::after {
+  display: none;
+}
+
+.reveal .slides section.level1,
+.reveal.section-slide .slide-title {
+  background-image: none;
+  padding: 0 6%;
+}
+*/

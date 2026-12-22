@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Quarto Slide Designer",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/app",
+        "${workspaceFolder}/app/examples/demo.qmd",
+        "--disable-extension=local.quarto-slide-designer-v3"
+      ]
+    }
+  ]
+}

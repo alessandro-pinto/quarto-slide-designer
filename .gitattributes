@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+app/media/mathjax/tex-svg-full.js -text linguist-vendored
+app/media/csl/ieee.csl linguist-vendored
+templates/preview.html linguist-generated

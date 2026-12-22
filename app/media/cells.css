@@ -1,0 +1,100 @@
+/* Cell-first authoring view. Source-backed, never stores a parallel document. */
+:root{font-family:var(--vscode-font-family,system-ui);color:var(--vscode-editor-foreground);background:var(--vscode-editor-background)}
+html,body{margin:0;padding:0;min-height:100%;}
+.hidden{display:none!important}
+.cell-shell{min-height:100vh;max-width:1120px;margin:auto;padding:18px clamp(14px,3.4vw,44px) 85px}
+.cell-topbar{position:sticky;top:0;z-index:20;background:var(--vscode-editor-background);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;padding:8px 0 15px;border-bottom:1px solid var(--vscode-panel-border)}
+.brand{display:flex;align-items:center;gap:11px}.brand strong{display:block;font-size:19px;letter-spacing:-.02em}.brand small{display:block;color:var(--vscode-descriptionForeground);font-size:11px;margin-top:4px}
+.brand-icon{display:grid;place-items:center;background:var(--vscode-button-background);color:var(--vscode-button-foreground);width:42px;height:42px;border-radius:11px;font-size:26px}
+.cell-topbar nav{display:flex;gap:8px;flex-wrap:wrap}
+.cell-info{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:var(--vscode-descriptionForeground);font-size:11px;margin:12px 0 26px}
+#cellStatus{margin-left:auto}.keyboardHint{opacity:.7}#cellStatus.error{color:var(--vscode-errorForeground)}
+.cells{display:flex;flex-direction:column;gap:12px}
+.slide-section{display:flex;flex-direction:column;gap:12px;margin-bottom:25px;scroll-margin-top:110px;border-radius:8px}
+.slide-section.jump-highlight{animation:glow 1.1s ease-out}@keyframes glow{from{box-shadow:0 0 0 5px var(--vscode-focusBorder)}to{box-shadow:0 0 0 8px transparent}}
+.slide-divider{display:flex;align-items:center;gap:12px;padding:14px 0 7px;border-bottom:1px solid var(--vscode-panel-border)}
+.slide-divider strong{font-size:15px;font-weight:650;flex:1;overflow-wrap:anywhere}.slide-number{display:grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--vscode-editorWidget-background);color:var(--vscode-descriptionForeground);font-variant-numeric:tabular-nums}
+.hidden-flag{color:var(--vscode-descriptionForeground);font-size:11px}.add-cell{font-size:11px;white-space:nowrap}
+.cell-card{background:var(--vscode-editorWidget-background,var(--vscode-editor-background));border:1px solid var(--vscode-panel-border);border-radius:10px;box-shadow:0 1px 2px #0001;min-width:0;overflow:hidden}
+.cell-card:focus-within{border-color:var(--vscode-focusBorder)}.cell-card.modified{border-left:3px solid var(--vscode-focusBorder)}
+.cell-card-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 14px;border-bottom:1px solid var(--vscode-panel-border)}
+.cell-card-name,.cell-actions{display:flex;align-items:center;gap:7px}.cell-card-name strong{font-size:11px;font-weight:650}
+.cell-subtle{font-size:10px;color:var(--vscode-descriptionForeground)}.cell-glyph{color:var(--vscode-textLink-foreground);font-size:15px;width:22px;text-align:center}
+.cell-card-header button{padding:3px 8px;font-size:11px;border-color:transparent;background:transparent;color:var(--vscode-descriptionForeground)}.cell-card-header button:hover{background:var(--vscode-list-hoverBackground);color:var(--vscode-foreground)}
+.cell-card-header button.apply{color:var(--vscode-textLink-foreground);font-weight:600}
+.cell-body{padding:12px 15px}.cell-input{font-family:var(--vscode-editor-font-family,monospace);font-size:var(--vscode-editor-font-size,13px);font-weight:400;line-height:1.58;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--vscode-editor-foreground);padding:7px 9px;resize:vertical;width:100%;min-height:50px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cell-input:focus{outline:0;background:var(--vscode-editor-background);border-color:var(--vscode-focusBorder)}
+.cell-input.single{min-height:42px;font-size:16px;font-weight:600}.cell-input.card-title{min-height:37px;font-size:14px;font-weight:600}
+.field-caption{display:block;font-size:10px;color:var(--vscode-descriptionForeground);margin:5px 5px 2px}
+.kind-heading{border-left:3px solid var(--vscode-textLink-foreground)}.kind-todo{border-left:3px solid var(--vscode-editorWarning-foreground,#d9a441)}
+.kind-notes{border-left:3px solid var(--vscode-descriptionForeground)}
+.asset-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;background:var(--vscode-editor-background);border-radius:7px}
+.asset-icon{font-size:22px;color:var(--vscode-textLink-foreground)}.asset-path{font-family:var(--vscode-editor-font-family,monospace);font-size:12px;overflow-wrap:anywhere;flex:1}
+.asset-button{white-space:nowrap}.hint-note{font-size:11px;line-height:1.5;color:var(--vscode-descriptionForeground);margin:8px 0 0}
+.preamble-details summary{cursor:pointer;font-size:12px;color:var(--vscode-descriptionForeground)}.preamble-details textarea{margin-top:10px}
+.overview-layer{position:fixed;inset:0;z-index:50;background:var(--vscode-editor-background);overflow:auto;overscroll-behavior:contain}
+.overview-layer .overview{min-height:100%;max-width:1500px;margin:auto}
+.overview-layer .slide-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.properties-layer{position:fixed;inset:0;z-index:80;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.properties-dialog{background:var(--vscode-editorWidget-background);color:var(--vscode-foreground);border-radius:12px;border:1px solid var(--vscode-panel-border);width:min(95vw,760px);max-height:90vh;overflow:auto;padding:21px 24px;box-shadow:0 10px 30px #0006}
+.properties-dialog header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.properties-dialog h2{font-size:19px;margin:0 0 4px}.properties-dialog p{font-size:11px;color:var(--vscode-descriptionForeground);line-height:1.5;margin:0 0 16px}
+.property-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px 20px;padding:8px 0 20px}
+.property-item{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--vscode-descriptionForeground)}
+.property-item input,.properties-dialog textarea{width:100%;padding:8px 10px;border:1px solid var(--vscode-input-border,var(--vscode-panel-border));border-radius:5px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);font-family:var(--vscode-editor-font-family,monospace)}
+.properties-dialog details{border-top:1px solid var(--vscode-panel-border);padding-top:11px}.properties-dialog details summary{cursor:pointer;font-weight:600;font-size:12px;margin-bottom:8px}
+.properties-dialog textarea{font-size:12px;resize:vertical}
+.insert-menu{position:fixed;top:72px;right:28px;z-index:40;display:grid;grid-template-columns:repeat(2,minmax(135px,1fr));gap:5px;padding:14px;background:var(--vscode-editorWidget-background);border:1px solid var(--vscode-panel-border);border-radius:9px;box-shadow:0 6px 24px #0004;max-width:420px}
+.insert-title{grid-column:1/-1;font-size:11px;font-weight:600;margin-bottom:6px}.insert-choice{text-align:left;font-size:11px}
+@media(max-width:650px){.cell-card-header{padding:8px}.cell-body{padding:8px}.keyboardHint{display:none}.cell-topbar nav{width:100%}.cell-topbar nav button{flex:1}.property-grid{grid-template-columns:1fr}.insert-menu{right:8px;left:8px}}
+
+#importOverlay{z-index:70;}
+
+/* Cell Editor V4.3.3: content-first asset and section cells. */
+.section-flag{color:var(--vscode-textLink-foreground);font-size:11px}
+.kind-section{border-left:4px solid var(--vscode-textLink-foreground)}
+.kind-section .cell-input{font-size:20px;font-weight:700}
+.csv-source{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:8px;border:1px solid var(--vscode-panel-border);border-radius:7px}
+.csv-source .field-caption{margin:0}.csv-path{font-size:12px;font-family:var(--vscode-editor-font-family,monospace);margin-right:auto;overflow-wrap:anywhere}
+.csv-columns{flex-basis:100%;color:var(--vscode-descriptionForeground)}.cell-warning{color:var(--vscode-errorForeground);font-size:11px;flex-basis:100%}
+.cell-asset-preview{display:block;max-height:230px;max-width:100%;margin:12px auto 0;object-fit:contain;border:1px solid var(--vscode-panel-border);border-radius:5px;background:white}
+.asset-button.primary{background:var(--vscode-button-background);color:var(--vscode-button-foreground)}
+
+/* Source-safe rich text editing, with native Quarto markup on disk. */
+.cell-rich{min-height:50px;padding:10px 11px;border:1px solid transparent;border-radius:6px;line-height:1.65;font-family:var(--vscode-font-family,system-ui);font-size:var(--vscode-editor-font-size,14px);white-space:pre-wrap;overflow-wrap:anywhere;outline:0}
+.cell-rich:focus{border-color:var(--vscode-focusBorder);background:var(--vscode-editor-background)}
+.rich-line{min-height:1.55em}.rich-list-line{padding-left:20px;position:relative}.rich-list-line::before{content:'•';position:absolute;left:3px;color:var(--vscode-descriptionForeground)}
+.cell-math-token{display:inline-block;background:var(--vscode-textBlockQuote-background);font-family:var(--vscode-editor-font-family,monospace);font-size:.93em;border-radius:4px;padding:0 3px;white-space:nowrap}
+.rich-color-menu{position:fixed;z-index:110;width:210px;padding:8px;border-radius:8px;border:1px solid var(--vscode-panel-border);box-shadow:0 7px 25px #0006;background:var(--vscode-editorWidget-background);display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.rich-color-menu button{display:flex;align-items:center;gap:8px;text-align:left;font-size:12px;padding:6px;border:1px solid transparent;border-radius:4px}
+.rich-color-menu button::before{content:'';width:13px;height:13px;border-radius:50%;background:var(--swatch);display:inline-block}.rich-menu-heading{font-size:11px;grid-column:1/-1;margin:0 0 3px;color:var(--vscode-descriptionForeground)}
+
+/* V4.3.4: inline and display math rendering, plus genuine table-grid editing. */
+.cell-math-token{display:inline-block;vertical-align:middle;min-height:1em;min-width:.65em;white-space:nowrap;background:transparent;border-bottom:1px dotted var(--vscode-descriptionForeground);cursor:text}
+.cell-math-token:hover{background:var(--vscode-list-hoverBackground);border-bottom-color:var(--vscode-textLink-foreground)}
+.cell-math-token mjx-container{margin:0 .12em!important;display:inline-block!important}
+.cell-math-preview{min-height:74px;padding:18px 12px;border:1px solid var(--vscode-panel-border);border-radius:8px;line-height:1.65;text-align:center;white-space:pre-wrap;overflow-x:auto;background:var(--vscode-editor-background)}
+.cell-math-preview mjx-container[jax="SVG"]{max-width:100%}
+.math-cell-editor{display:flex;flex-direction:column;gap:9px}
+.math-edit-button{align-self:flex-start;font-size:12px}
+.inline-math-popup{position:fixed;z-index:120;width:min(315px,calc(100vw - 24px));padding:12px;background:var(--vscode-editorWidget-background);border:1px solid var(--vscode-focusBorder);border-radius:8px;box-shadow:0 5px 25px #0006;display:flex;flex-direction:column;gap:8px}
+.inline-math-popup label{font-size:11px;color:var(--vscode-descriptionForeground)}
+.inline-math-popup input{min-width:0;font-family:var(--vscode-editor-font-family,monospace);padding:8px;border:1px solid var(--vscode-input-border,var(--vscode-panel-border));background:var(--vscode-input-background);color:var(--vscode-input-foreground);border-radius:4px}
+.inline-math-buttons{display:flex;gap:6px;justify-content:flex-end}
+.table-cell-editor{min-width:0;display:flex;flex-direction:column;gap:8px}
+.table-controls{display:flex;gap:7px;flex-wrap:wrap}
+.table-control,.table-small-button{font-size:11px;padding:5px 9px}
+.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--vscode-panel-border);border-radius:7px}
+.editable-markdown-table{width:100%;border-spacing:0;border-collapse:collapse;min-width:300px;table-layout:fixed}
+.editable-markdown-table th,.editable-markdown-table td{border-right:1px solid var(--vscode-panel-border);border-bottom:1px solid var(--vscode-panel-border);padding:5px;min-width:0;vertical-align:middle}
+.editable-markdown-table tr:last-child td{border-bottom:0}
+.editable-markdown-table th{background:var(--vscode-editor-background)}
+.editable-markdown-table .table-input{box-sizing:border-box;width:100%;font-size:12px;line-height:1.5;padding:7px 6px;color:var(--vscode-input-foreground);background:var(--vscode-input-background);border:1px solid transparent;border-radius:3px}
+.editable-markdown-table .table-input:focus{border-color:var(--vscode-focusBorder);outline:none}
+.editable-markdown-table .table-alignment{max-width:100%;width:100%;font-size:10px;background:transparent;color:var(--vscode-descriptionForeground);border:0;margin-top:4px}
+.editable-markdown-table .table-row-action{width:30px;min-width:30px;text-align:center}
+.editable-markdown-table td.table-row-action{padding:2px}
+.table-math-preview{font-size:12px;text-align:center;overflow:auto;padding:4px 0;white-space:nowrap}
+
+/* V4.3.7: named card colors in the notebook properties dialog. */
+.property-item select.card-preset-picker{width:100%;min-height:32px;padding:6px 9px;border:1px solid var(--vscode-input-border,var(--vscode-panel-border));border-radius:5px;background:var(--vscode-input-background);color:var(--vscode-input-foreground)}

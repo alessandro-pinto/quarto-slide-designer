@@ -1,0 +1,198 @@
+{
+  "name": "quarto-slide-designer",
+  "displayName": "Quarto Slide Designer",
+  "description": "Design Quarto Reveal.js presentations in VS Code. Switch between Markdown, editable slide cells and a visual canvas in the same .qmd file.",
+  "version": "4.4.0",
+  "publisher": "alessandro-pinto",
+  "author": {
+    "name": "Alessandro Pinto",
+    "role": "Chief Architect"
+  },
+  "contributors": [
+    {
+      "name": "GPT",
+      "role": "Software Engineer",
+      "description": "AI assistant"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alessandro-pinto/quarto-slide-designer.git",
+    "directory": "app"
+  },
+  "homepage": "https://github.com/alessandro-pinto/quarto-slide-designer#readme",
+  "bugs": {
+    "url": "https://github.com/alessandro-pinto/quarto-slide-designer/issues"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#153c32",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "quarto",
+    "revealjs",
+    "slides",
+    "presentation",
+    "markdown",
+    "qmd",
+    "visual editor",
+    "charts"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "This extension runs Quarto and other local tools in your presentation folder."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "The designer and renderer use local presentation files."
+    }
+  },
+  "activationEvents": [
+    "onCustomEditor:quartoSlideDesigner.v3.editor",
+    "onCommand:quartoSlideDesigner.v3.open",
+    "onCommand:quartoSlideDesigner.v3.runtime",
+    "onCommand:quartoSlideDesigner.v3.createTalk",
+    "onCommand:quartoSlideDesigner.v3.addTemplateFolder",
+    "onCommand:quartoSlideDesigner.v3.reloadTemplates",
+    "onCommand:quartoSlideDesigner.v3.preview",
+    "onCommand:quartoSlideDesigner.v3.render",
+    "onCommand:quartoSlideDesigner.v3.configureMcp",
+    "onCommand:quartoSlideDesigner.v3.overview",
+    "onCommand:quartoSlideDesigner.v3.insertChart",
+    "onCommand:quartoSlideDesigner.v3.insertDrawio",
+    "onCustomEditor:quartoSlideDesigner.v3.cells",
+    "onCommand:quartoSlideDesigner.v3.cells",
+    "workspaceContains:**/*.qmd"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "quartoSlideDesigner.v3.editor",
+        "displayName": "Quarto Slide Designer",
+        "selector": [
+          {
+            "filenamePattern": "*.qmd"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "quartoSlideDesigner.v3.cells",
+        "displayName": "Quarto Slide Designer — Slide Cells",
+        "selector": [
+          {
+            "filenamePattern": "*.qmd"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "quartoSlideDesigner.v3.open",
+        "title": "Open Current File",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.runtime",
+        "title": "Setup / Update Talk",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.createTalk",
+        "title": "Create Quarto Talk",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.addTemplateFolder",
+        "title": "Add Template Folder",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.reloadTemplates",
+        "title": "Reload Templates",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.preview",
+        "title": "Toggle Live Preview",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.render",
+        "title": "Render Current Talk Once",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.configureMcp",
+        "title": "Configure LLM Authoring (MCP)",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.overview",
+        "title": "Open Slide Overview",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.insertChart",
+        "title": "Insert Scientific Chart",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.insertDrawio",
+        "title": "Insert Draw.io Diagram",
+        "category": "Quarto Slide Designer"
+      },
+      {
+        "command": "quartoSlideDesigner.v3.cells",
+        "title": "Open Cell Editor",
+        "category": "Quarto Slide Designer"
+      }
+    ],
+    "configuration": {
+      "title": "Quarto Slide Designer",
+      "properties": {
+        "quartoSlideDesigner.templateFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Folders containing QSD templates, or parent folders whose immediate subfolders contain template.json."
+        },
+        "quartoSlideDesigner.quartoPath": {
+          "type": "string",
+          "default": "quarto",
+          "description": "Quarto executable used by the Preview and Render buttons. Use an absolute path if Quarto is not on the VS Code extension-host PATH."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "quartoSlideDesigner.v3.overview",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "editorTextFocus && resourceExtname == .qmd"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "vsce package --no-dependencies --githubBranch main",
+    "vscode:prepublish": "npm test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

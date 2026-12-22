@@ -1,0 +1,252 @@
+/* Quarto Slide Designer runtime styles.
+   Deliberately non-invasive: only QSD-specific elements are styled here.
+   Normal Reveal slides, headings, cards, columns, and draft grids are untouched. */
+
+.qsd-textbox,
+.qsd-image,
+.qsd-equation,
+.qsd-code, .qsd-table {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Reveal's paragraph margins consume space inside a fixed-height textbox.
+   Match Designer's paragraph spacing, including the final line's descenders. */
+.qsd-textbox { padding: 4px; line-height: 1.25; }
+.reveal .qsd-textbox > p { margin: 0 0 .55em; line-height: inherit; }
+.reveal .qsd-textbox > p:last-child { margin-bottom: 0; }
+
+.qsd-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qsd-image p { margin: 0; width: 100%; height: 100%; }
+.qsd-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.qsd-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.qsd-equation > p { margin: 0; }
+
+.qsd-code pre { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+
+.qsd-table { padding: 10px; }
+.qsd-table table { width: 100%; border-collapse: collapse; font-size: .78em; line-height: 1.25; }
+.qsd-table th, .qsd-table td { border: 1px solid rgba(80,90,105,.38); padding: .34em .48em; vertical-align: top; }
+.qsd-table th { font-weight: 700; background: rgba(100,120,145,.12); }
+.qsd-table tbody tr:nth-child(even) { background: rgba(100,120,145,.055); }
+
+/* Compact arrow object. Coordinates are in the authored 1280x720 slide space. */
+.qsd-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.qsd-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* V3.6 native drawing shapes. */
+.qsd-shape {
+  box-sizing: border-box;
+  overflow: visible;
+  pointer-events: none;
+}
+.qsd-shape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* V3.8.0: only QSD-positioned native Quarto callouts get fixed-box behavior. */
+.callout[data-qsd-id] {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* QSD built-in named colors. :where() keeps specificity zero so any
+   optional presentation theme can override these definitions if desired. */
+:where(.qsd-color-red) { color: #C80000; }
+:where(.qsd-color-dark-red) { color: #8B0000; }
+:where(.qsd-color-blue) { color: #275CD7; }
+:where(.qsd-color-dark-blue) { color: #1F4E79; }
+:where(.qsd-color-teal) { color: #0F766E; }
+:where(.qsd-color-green) { color: #147E3B; }
+:where(.qsd-color-orange) { color: #D97706; }
+:where(.qsd-color-gold) { color: #B8860B; }
+:where(.qsd-color-purple) { color: #7C3AED; }
+:where(.qsd-color-gray) { color: #6B7280; }
+:where(.qsd-color-dark-gray) { color: #374151; }
+:where(.qsd-color-black) { color: #111827; }
+:where(.qsd-color-white) { color: #FFFFFF; }
+:where(.qsd-color-light-gray) { color: #F1F5F9; }
+:where(.qsd-color-light-blue) { color: #E8F2FE; }
+:where(.qsd-color-light-green) { color: #EAF7EF; }
+:where(.qsd-color-light-gold) { color: #FFF6DB; }
+
+/* Optional per-card heading color authored by QSD. This activates only when
+   the card explicitly carries the QSD CSS variable, leaving template defaults untouched. */
+.reveal .slides section .card[data-qsd-id][style*="--qsd-card-heading-color"] .card-heading {
+  color: var(--qsd-card-heading-color) !important;
+}
+
+
+/* QSD classic cards: core component styling, never a template dependency.
+   Scope to QSD-created cards only; leave standard Quarto .card and named
+   QSD card templates to their own rules. A presentation custom.css is optional. */
+.card[data-qsd-id]:not([data-qsd-card-template]) {
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #555;
+  box-shadow: 0 2px 8px rgba(0,0,0,.10);
+  line-height: 1.25;
+}
+.card[data-qsd-id]:not([data-qsd-card-template]) .card-heading {
+  display: block;
+  font-size: 1.15em;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--qsd-card-heading-color, #334155);
+  margin: 0 0 12px 0;
+}
+
+/* V4.1 authored card templates: standard .card Quarto divs, no custom HTML. */
+.card[data-qsd-card-template] { box-sizing:border-box; overflow:hidden; border:1px solid rgba(110,128,149,.28); border-radius:14px; padding:22px 25px; background:#f8fafc; color:#233249; box-shadow:0 4px 14px rgba(26,43,68,.09); line-height:1.35; }
+.card[data-qsd-card-template] .card-heading { display:block; font-weight:750; letter-spacing:-.02em; margin-bottom:.55em; color:var(--qsd-card-heading-color,#234a7a); }
+.card[data-qsd-card-template="insight"] { background:#eaf3ff; border-color:#a7c7ed; border-top:6px solid #3679c5; }
+.card[data-qsd-card-template="metric"] { background:#f4f8fe; border:1px solid #d3deee; text-align:left; }
+.card[data-qsd-card-template="metric"] .card-heading { font-size:2.4em; line-height:1; letter-spacing:-.04em; margin-bottom:.14em; color:var(--qsd-card-heading-color,#174f91); }
+.card[data-qsd-card-template="claim"] { border-left:7px solid #7c58b5; background:#faf7ff; }
+.card[data-qsd-card-template="claim"] .card-heading { color:var(--qsd-card-heading-color,#5a328f); }
+.card[data-qsd-card-template="comparison"] { background:linear-gradient(135deg,#fff2f0 0%,#fff2f0 49.6%,#eaf7ef 50%,#eaf7ef 100%); border-color:#d5dcdf; }
+.card[data-qsd-card-template="comparison"] .card-heading { color:var(--qsd-card-heading-color,#3d5872); }
+.card[data-qsd-card-template="process"] { border-top:5px solid #2d8b93; background:#eef8f8; }
+.card[data-qsd-card-template="process"] .card-heading { color:var(--qsd-card-heading-color,#176b70); }
+.card[data-qsd-card-template="process"] ol { display:flex; justify-content:space-between; gap:1.05em; padding-left:0; margin:.5em 0; list-style-position:inside; }
+.card[data-qsd-card-template="process"] ol li { flex:1; background:#d6eded; padding:.65em .35em; border-radius:8px; text-align:center; }
+.card[data-qsd-card-template="figure"] { background:#fff; border-color:#d4dce7; }
+.card[data-qsd-card-template="figure"] img { max-width:100%; max-height:55%; object-fit:contain; }
+.card[data-qsd-card-template="quote"] { background:#f4f5f8; border-left:6px solid #687d9e; }
+.card[data-qsd-card-template="quote"] blockquote { font-style:italic; padding:.2em .1em; margin:.4em 0; border:0; }
+
+.qsd-mathblock { box-sizing:border-box; overflow:hidden; background:#fbfcff; border:1px solid #b8cbe2; border-left:6px solid #497bba; border-radius:11px; padding:17px 20px; box-shadow:0 3px 13px rgba(24,47,75,.08); }
+.qsd-mathblock > :first-child { margin-top:0; }
+.qsd-mathblock > :last-child { margin-bottom:0; }
+.qsd-mathblock .proof, .qsd-mathblock .theorem { margin:0; }
+
+.qsd-mathblock[data-math-kind="definition"] { background:#f0fbf8; border-left-color:#158579; }
+.qsd-mathblock[data-math-kind="lemma"], .qsd-mathblock[data-math-kind="proposition"] { background:#faf8fe; border-left-color:#8961b2; }
+.qsd-mathblock[data-math-kind="proof"] { background:#f7faf8; border-left-color:#678071; }
+
+
+/* V4.1.5: restrained two-panel comparison and neutral process styles.
+   Both editors save standard Markdown: the comparison is a two-column pipe table. */
+.card[data-qsd-card-template="comparison"] {
+  background:#f9fbfe; border:1px solid #cbd5e1; box-shadow:0 3px 10px rgba(25,45,70,.08);
+}
+.card[data-qsd-card-template="comparison"] .card-heading { color:var(--qsd-card-heading-color,#294e78); }
+.card[data-qsd-card-template="comparison"] table {
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:auto minmax(45px,1fr); width:100%; border:1px solid #d2dce8;
+  border-radius:9px; overflow:hidden; border-spacing:0; border-collapse:separate;
+  background:white; margin:.6em 0 0; font-size:.79em; line-height:1.3;
+}
+.card[data-qsd-card-template="comparison"] :is(thead,tbody,tr) { display:contents !important; }
+.card[data-qsd-card-template="comparison"] :is(th,td) {
+  display:block !important; min-width:0; width:auto !important; border:0 !important;
+  padding:.55em .65em !important; margin:0; text-align:left !important;
+  overflow-wrap:anywhere; box-sizing:border-box; background:transparent;
+}
+.card[data-qsd-card-template="comparison"] th {
+  background:#e8eef7 !important; color:#294561 !important; font-size:.84em;
+  font-weight:750 !important; text-transform:uppercase; letter-spacing:.055em;
+}
+.card[data-qsd-card-template="comparison"] td { background:#fff !important; color:#25364a !important; }
+.card[data-qsd-card-template="comparison"] th:first-child { grid-area:1 / 1; border-right:1px solid #d2dce8 !important; }
+.card[data-qsd-card-template="comparison"] th:nth-child(2) { grid-area:1 / 2; }
+.card[data-qsd-card-template="comparison"] tbody tr:first-child td:first-child { grid-area:2 / 1; border-right:1px solid #d2dce8 !important; }
+.card[data-qsd-card-template="comparison"] tbody tr:first-child td:nth-child(2) { grid-area:2 / 2; }
+.card[data-qsd-card-template="comparison"][data-qsd-compare-layout="stacked"] table {
+  grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto;
+}
+.card[data-qsd-card-template="comparison"][data-qsd-compare-layout="stacked"] th:first-child { grid-area:1 / 1; border-right:0 !important; }
+.card[data-qsd-card-template="comparison"][data-qsd-compare-layout="stacked"] tbody tr:first-child td:first-child { grid-area:2 / 1; border-right:0 !important; border-bottom:1px solid #d2dce8 !important; }
+.card[data-qsd-card-template="comparison"][data-qsd-compare-layout="stacked"] th:nth-child(2) { grid-area:3 / 1; }
+.card[data-qsd-card-template="comparison"][data-qsd-compare-layout="stacked"] tbody tr:first-child td:nth-child(2) { grid-area:4 / 1; }
+.card[data-qsd-card-template="process"] {
+  border:1px solid #cbd5e1; border-top:4px solid #526b8a; background:#f7f9fc;
+}
+.card[data-qsd-card-template="process"] .card-heading { color:var(--qsd-card-heading-color,#334d70); }
+.card[data-qsd-card-template="process"] ol {
+  display:flex; gap:.55em; align-items:stretch; list-style:none; margin:.6em 0;
+  padding:0; counter-reset:qsd-step; flex-wrap:nowrap;
+}
+.card[data-qsd-card-template="process"] ol li {
+  position:relative; flex:1; min-width:0; padding:.75em .4em !important; margin:0;
+  border-radius:7px; background:#e8eef5; color:#263f60; text-align:center;
+  font-size:.8em; overflow-wrap:anywhere;
+}
+.card[data-qsd-card-template="process"] ol li::before {
+  counter-increment:qsd-step; content:counter(qsd-step); display:block;
+  width:1.6em; height:1.6em; line-height:1.6em; margin:0 auto .45em;
+  border-radius:50%; background:#587599; color:white; font-size:.78em; font-weight:750;
+}
+
+/* V4.1.5: Beamer-inspired theorem palette. Neutral blue-gray rather than
+   arbitrary green/purple per environment; Quarto owns semantic numbering. */
+.qsd-mathblock, .qsd-object.mathblock, .flow-mathblock {
+  --qsd-math-head:#2d527f; --qsd-math-surface:#f2f5fa;
+  --qsd-math-ink:#25364a; --qsd-math-border:#b6c8dc;
+  box-sizing:border-box; overflow:hidden; background:var(--qsd-math-surface);
+  color:var(--qsd-math-ink); border:1px solid var(--qsd-math-border);
+  border-radius:9px; padding:0; box-shadow:0 3px 10px rgba(26,45,70,.08);
+}
+.qsd-mathblock[data-math-kind="definition"], .qsd-object.mathblock[data-math-kind="definition"] {
+  --qsd-math-head:#355a80; --qsd-math-surface:#f5f7fa; --qsd-math-border:#bdcadb;
+}
+.qsd-mathblock[data-math-kind="proof"], .qsd-object.mathblock[data-math-kind="proof"] {
+  --qsd-math-head:#596779; --qsd-math-surface:#f7f8fa; --qsd-math-border:#c9d0d9;
+}
+.qsd-object.mathblock .qsd-content { width:100%; height:100%; overflow:hidden; }
+.qsd-object.mathblock .qsd-math-heading, .flow-mathblock .flow-math-heading {
+  display:flex; align-items:baseline; gap:.25em; margin:0; padding:.45em .8em;
+  background:var(--qsd-math-head); color:#fff; border:0; font-size:.95em;
+  font-weight:650; line-height:1.3;
+}
+.qsd-object.mathblock .qsd-math-heading strong { font-weight:750; color:inherit; }
+.qsd-object.mathblock .qsd-math-heading span { font-weight:500; font-style:normal; color:inherit; }
+.qsd-object.mathblock .qsd-math-body { padding:.65em .8em; line-height:1.35; }
+.qsd-object.mathblock .qsd-math-ref { display:none; }
+.flow-mathblock .flow-math-heading { padding:.5em .8em; }
+.flow-mathblock > :not(.flow-math-heading) { margin:.6em .8em; }
+/* Quarto's generated HTML places the theorem title in a span at the start
+   of the first paragraph. Promote that native span to a full-width title band. */
+.qsd-mathblock > :is(.theorem,.proof) { margin:0 !important; padding:.65em .8em; }
+.qsd-mathblock :is(.theorem-title,.proof-title) {
+  display:block; box-sizing:content-box; padding:.45em .8em; margin:-.65em -.8em .65em;
+  background:var(--qsd-math-head); color:#fff !important; line-height:1.3;
+  font-weight:650; font-style:normal;
+}
+.qsd-mathblock :is(.theorem-title,.proof-title) :is(strong,em) {
+  color:inherit !important; font-style:normal; font-weight:750;
+}
+.qsd-mathblock :is(.theorem,.proof) > p:first-child { margin-top:0; }
+.qsd-mathblock :is(.theorem,.proof) > p:last-child { margin-bottom:0; }
+/* Override legacy kind-specific fill/left border with the unified Beamer palette. */
+.qsd-mathblock[data-math-kind="definition"],
+.qsd-mathblock[data-math-kind="lemma"],
+.qsd-mathblock[data-math-kind="proposition"],
+.qsd-mathblock[data-math-kind="proof"] {
+  background:var(--qsd-math-surface); border-left:1px solid var(--qsd-math-border);
+}
+.card[data-qsd-card-template="comparison"] table colgroup { display:none !important; }

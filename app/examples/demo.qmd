@@ -1,0 +1,66 @@
+---
+title: "Quarto Slide Designer Demo"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    css: ../runtime/qsd.css
+    include-after-body: ../runtime/qsd-after-body.html
+    body-classes: draft
+---
+
+# Example Section
+
+## Normal Quarto content
+
+<!-- QSD-COMMENT
+Polish the second bullet before the final talk.
+-->
+
+This is **ordinary Markdown** directly under the title.
+
+- Normal content stays normal
+- Comments are invisible when rendered
+- [Selected text can be colored]{style="color: #275cd7;"}
+
+## Images and positioned elements
+
+Drag an image onto the canvas, or use **+ Image**.
+
+::: {.card .fragment .fade-up style="position: absolute; left: 80px; top: 300px; width: 420px; height: 190px; font-size: 22px;" fragment-index="1"}
+
+[Fragment card]{.card-heading}
+
+This card appears first.
+
+:::
+
+::: {.qsd-textbox .fragment style="position: absolute; left: 720px; top: 300px; width: 400px; height: 120px; font-size: 26px;" fragment-index="2"}
+
+This textbox appears second.
+
+:::
+
+## Arrows
+
+Arrows use slide coordinates and are rendered by the small QSD runtime helper.
+
+::: {.qsd-arrow data-x1="240" data-y1="330" data-x2="760" data-y2="330" data-stroke-width="4" data-stroke-color="#333333" data-start-head="none" data-end-head="arrow"}
+
+:::
+
+## Native shapes
+
+Shapes are compact QSD objects and can be animated independently.
+
+::: {.qsd-shape .fragment style="position: absolute; left: 140px; top: 260px; width: 300px; height: 180px;" data-shape="roundrect" data-fill="#ffffff" data-stroke="#333333" data-stroke-width="3" data-opacity="100" fragment-index="1"}
+
+:::
+
+::: {.qsd-shape .fragment style="position: absolute; left: 780px; top: 270px; width: 220px; height: 160px;" data-shape="ellipse" data-fill="#ffffff" data-stroke="#333333" data-stroke-width="3" data-opacity="100" fragment-index="2"}
+
+:::
+
+::: {.qsd-arrow .fragment data-x1="440" data-y1="350" data-x2="780" data-y2="350" data-stroke-width="4" data-stroke-color="#333333" data-start-head="none" data-end-head="arrow" fragment-index="3"}
+
+:::

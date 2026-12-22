@@ -1,0 +1,10 @@
+{
+  "id": "qsd-canopy",
+  "name": "Canopy",
+  "description": "Forest green, soft sage and geometric leaves.",
+  "version": "1.0.0",
+  "defaultFile": "index.qmd",
+  "slideCss": [
+    "custom.css"
+  ]
+}

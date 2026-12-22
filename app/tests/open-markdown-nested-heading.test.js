@@ -1,0 +1,13 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const src = fs.readFileSync(path.join(__dirname, '..', 'extension.js'), 'utf8');
+const start = src.indexOf('function findSlideHeadingOffset');
+const end = src.indexOf('\nfunction citationClustersFromSource', start);
+assert(start >= 0 && end > start);
+eval(src.slice(start,end));
+const qmd = `---\ntitle: T\n---\n\n## First\n\n::: {.callout-note}\n## Callout title\nBody\n:::\n\n## Second\nBody`;
+const off0=findSlideHeadingOffset(qmd,0), off1=findSlideHeadingOffset(qmd,1);
+assert.strictEqual(qmd.slice(off0).split('\n')[0],'## First');
+assert.strictEqual(qmd.slice(off1).split('\n')[0],'## Second');
+console.log('Open Markdown offset ignores nested callout headings');

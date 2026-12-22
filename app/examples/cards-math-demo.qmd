@@ -1,0 +1,62 @@
+---
+title: "Card Gallery and Mathematical Blocks"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    theme: simple
+---
+
+## Research Results
+
+<!-- QSD-COMMENT
+Review metric figure and replace the sample value with the actual benchmark.
+-->
+
+::: {.card style="position: absolute; left: 80px; top: 155px; width: 400px; height: 265px; font-size: 23px;" data-qsd-card-template="metric" data-qsd-id="obj-41"}
+
+[2.4×]{.card-heading}
+
+**Performance improvement**
+
+Compared with a reference baseline.
+
+:::
+
+::: {.card style="position: absolute; left: 580px; top: 155px; width: 540px; height: 265px; font-size: 23px;" data-qsd-card-template="claim" data-qsd-id="obj-42"}
+
+[Assurance Claim]{.card-heading}
+
+The controller never issues an unsafe command.
+
+**Evidence:** formal verification and scenario tests.
+
+:::
+
+::: {.notes}
+Introduce the performance result and explain the scope of the assurance claim. The number is illustrative.
+:::
+
+## Theorem and Proof
+
+:::: {.qsd-mathblock.fit-text style="position: absolute; left: 90px; top: 145px; width: 1080px; height: 250px; font-size: 26px;" data-math-kind="theorem" data-qsd-id="obj-43"}
+
+::: {#thm-invariance}
+## Safety Preservation
+
+Let $S$ be invariant under $T$. If $s_0 \in S$, then $s_t \in S$ for every $t \ge 0$.
+:::
+
+::::
+
+:::: {.qsd-mathblock.fit-text style="position: absolute; left: 90px; top: 430px; width: 1080px; height: 190px; font-size: 23px;" data-math-kind="proof" data-qsd-id="obj-44"}
+
+::: {.proof}
+By induction on $t$: the base case follows from $s_0 \in S$, and the inductive step follows from invariance of $S$.
+:::
+
+::::
+
+::: {.notes}
+Point out that @thm-invariance is a Quarto-native theorem reference, while the proof is unnumbered.
+:::

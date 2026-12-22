@@ -1,0 +1,16 @@
+node_modules/
+*.vsix
+*.zip
+*.log
+.env
+.env.*
+.npmrc
+.vsce
+.mcp.json
+.vscode/mcp.json
+.DS_Store
+Thumbs.db
+.quarto/
+_site/
+*_files/
+coverage/

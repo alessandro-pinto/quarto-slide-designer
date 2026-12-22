@@ -1,0 +1,10 @@
+{
+  "id": "qsd-folio",
+  "name": "Folio",
+  "description": "Ivory paper, book typography and fine vermilion lines.",
+  "version": "1.0.0",
+  "defaultFile": "index.qmd",
+  "slideCss": [
+    "custom.css"
+  ]
+}

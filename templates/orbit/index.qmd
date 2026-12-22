@@ -1,0 +1,97 @@
+---
+title: "A cooler walk"
+subtitle: "How much shade is worth a detour?"
+author: "Field methods seminar"
+---
+
+## A shadier route takes two minutes longer
+
+::: {.qsd-textbox style="position: absolute; left: 60px; top: 158px; width: 1148px; height: 96px; font-size: 32px;" data-qsd-id="obj-1"}
+
+Trees shade 10 of the 14 minutes along the canal path.
+
+:::
+
+::: {.card style="position: absolute; left: 64px; top: 296px; width: 368px; height: 210px; font-size: 25px;" data-qsd-id="obj-2" data-qsd-card-template="metric"}
+
+[120 m]{.card-heading}
+
+Extra distance
+
+:::
+
+::: {.card style="position: absolute; left: 456px; top: 296px; width: 368px; height: 210px; font-size: 25px;" data-qsd-id="obj-3" data-qsd-card-template="metric"}
+
+[+2 min]{.card-heading}
+
+Change in walking time
+
+:::
+
+::: {.card style="position: absolute; left: 848px; top: 296px; width: 368px; height: 210px; font-size: 25px;" data-qsd-id="obj-4" data-qsd-card-template="metric"}
+
+[−6 min]{.card-heading}
+
+Change in time in the sun
+
+:::
+
+::: {.qsd-textbox style="position: absolute; left: 60px; top: 579px; width: 1150px; height: 64px; font-size: 22px;" data-qsd-id="obj-5"}
+
+**Illustrative data** · Three walking routes from the station to the library at noon.
+
+:::
+
+::: {.notes}
+Ask the audience which route they would take before showing the full table.
+:::
+
+## Three routes to the library
+
+Market Street is shortest. The canal path offers the most shade.
+
+| Route         | Distance | Walk time | In direct sun | In shade |
+|:--------------|---------:|----------:|--------------:|---------:|
+| Market Street | 900 m    | 12 min    | 10 min        | 2 min    |
+| Park edge     | 960 m    | 13 min    | 7 min         | 6 min    |
+| Canal path    | 1,020 m  | 14 min    | 4 min         | 10 min   |
+
+**Illustrative data.** All three walks start and finish at the same places.
+
+# Testing the result
+
+## Does the best route change with the hour?
+
+::: {.card style="position: absolute; left: 64px; top: 172px; width: 560px; height: 300px; font-size: 28px;" data-qsd-id="obj-6"}
+
+[Morning]{.card-heading}
+
+Walk east along Market Street. Record which blocks fall in the shade of the buildings.
+
+:::
+
+::: {.card style="position: absolute; left: 656px; top: 172px; width: 560px; height: 300px; font-size: 28px;" data-qsd-id="obj-7"}
+
+[Afternoon]{.card-heading}
+
+Follow the same route back. Look for blocks where the buildings no longer shade the pavement.
+
+:::
+
+::: {.qsd-textbox style="position: absolute; left: 60px; top: 533px; width: 1152px; height: 104px; font-size: 30px;" data-qsd-id="obj-8"}
+
+**Compare** time in direct sun, then repeat the test on the canal path.
+
+:::
+
+## Take the study to your neighborhood
+
+### Pick a familiar trip
+
+Pick two places you often walk between. Trace two routes that connect them.
+
+### Measure both routes
+
+- Start a timer when you leave.
+- Note when you enter or leave the shade.
+- Compare the extra walking time with the minutes of sun you avoid.

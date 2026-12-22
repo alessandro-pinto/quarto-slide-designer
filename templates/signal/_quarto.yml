@@ -1,0 +1,15 @@
+project:
+  type: default
+
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    controls: false
+    menu: false
+    progress: false
+    transition: none
+    slide-level: 2
+    css: custom.css

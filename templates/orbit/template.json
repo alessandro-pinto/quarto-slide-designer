@@ -1,0 +1,10 @@
+{
+  "id": "qsd-orbit",
+  "name": "Orbit",
+  "description": "Midnight blue, cyan and luminous orbital diagrams.",
+  "version": "1.0.0",
+  "defaultFile": "index.qmd",
+  "slideCss": [
+    "custom.css"
+  ]
+}

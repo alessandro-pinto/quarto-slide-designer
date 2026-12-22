@@ -1,0 +1,10 @@
+{
+  "id": "qsd-signal",
+  "name": "Signal",
+  "description": "Cobalt blue, bold headings and high-contrast figures.",
+  "version": "1.0.0",
+  "defaultFile": "index.qmd",
+  "slideCss": [
+    "custom.css"
+  ]
+}
